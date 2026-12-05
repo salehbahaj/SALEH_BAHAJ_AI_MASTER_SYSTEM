@@ -1,0 +1,4 @@
+# Optional local speech recognition stack. PyTorch and the Whisper model are large downloads.
+-r requirements.txt
+openai-whisper>=20250625
+imageio-ffmpeg>=0.8.1

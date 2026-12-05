@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>{% block title %}SALEH BAHAJ AI MASTER SYSTEM{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+</head>
+<body data-active-view="{{ active }}">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/" aria-label="SALEH BAHAJ AI MASTER SYSTEM">
+        <span class="brand-mark">SB<span>✦</span></span>
+        <span class="brand-copy"><b>SALEH BAHAJ</b><small>AI MASTER SYSTEM</small></span>
+      </a>
+      <div class="side-label" data-i18n="workspace">مساحة العمل</div>
+      <nav class="nav-list" aria-label="التنقل الرئيسي">
+        <a class="nav-link {% if active == 'home' %}active{% endif %}" href="/" data-view="home"><span class="nav-icon">⌂</span><span data-i18n="home">الرئيسية</span></a>
+        <a class="nav-link {% if active == 'chat' %}active{% endif %}" href="/chat" data-view="chat"><span class="nav-icon">◉</span><span data-i18n="chat">المحادثة الذكية</span></a>
+        <a class="nav-link {% if active == 'image-analysis' %}active{% endif %}" href="/image-analysis" data-view="image-analysis"><span class="nav-icon">▧</span><span data-i18n="imageAnalysis">تحليل الصور</span></a>
+        <a class="nav-link {% if active == 'detection' %}active{% endif %}" href="/detection" data-view="detection"><span class="nav-icon">◎</span><span data-i18n="detection">اكتشاف الأجسام</span></a>
+        <a class="nav-link {% if active == 'speech' %}active{% endif %}" href="/speech" data-view="speech"><span class="nav-icon">♫</span><span data-i18n="speech">أدوات الصوت</span></a>
+        <a class="nav-link {% if active == 'documents' %}active{% endif %}" href="/documents" data-view="documents"><span class="nav-icon">▤</span><span data-i18n="documents">تحليل الملفات</span></a>
+        <a class="nav-link {% if active == 'tools' %}active{% endif %}" href="/tools" data-view="tools"><span class="nav-icon">✣</span><span data-i18n="tools">أدوات ذكية</span></a>
+      </nav>
+      <div class="side-label side-label-lower" data-i18n="manage">إدارة النظام</div>
+      <nav class="nav-list">
+        <a class="nav-link {% if active == 'history' %}active{% endif %}" href="/history" data-view="history"><span class="nav-icon">◷</span><span data-i18n="history">السجل</span></a>
+        <a class="nav-link {% if active == 'settings' %}active{% endif %}" href="/settings" data-view="settings"><span class="nav-icon">⚙</span><span data-i18n="settings">الإعدادات</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="local-badge"><span class="pulse-dot"></span><span data-i18n="localOnly">يعمل محلياً على جهازك</span></div>
+        <div class="developer"><span class="developer-mark">S</span><span><b>Saleh Bahaj</b><small data-i18n="developer">مطور المنصة</small></span><span class="developer-dots">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobileMenu" aria-label="فتح القائمة">☰</button>
+        <div class="topbar-title"><span class="eyebrow" data-i18n="platform">منصة ذكاء اصطناعي متعددة الوسائط</span><strong>{% block page_heading %}مساحة العمل{% endblock %}</strong></div>
+        <div class="topbar-actions">
+          <span class="connection-chip" id="connectionStatus"><span class="pulse-dot"></span><span data-i18n="checking">جارٍ فحص الاتصال</span></span>
+          <label class="sr-only" for="languageSelect">Language</label>
+          <select class="top-select" id="languageSelect" aria-label="Language"><option value="ar">عربي</option><option value="en">EN</option></select>
+          <button class="icon-button" id="themeToggle" title="تغيير المظهر" aria-label="تغيير المظهر">☼</button>
+          <span class="avatar-button" title="Saleh Bahaj">SB</span>
+        </div>
+      </header>
+      <div class="page-content">
+        {% block content %}{% endblock %}
+      </div>
+      <footer class="page-footer"><span>SALEH BAHAJ AI MASTER SYSTEM</span><span>Your Personal Multimodal Artificial Intelligence Platform</span></footer>
+    </main>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+</body>
+</html>
